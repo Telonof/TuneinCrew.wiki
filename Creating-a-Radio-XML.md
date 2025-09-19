@@ -64,7 +64,7 @@ Your XML should now look like:
 
 ## Radio Config
 ### ID Node
-Each radio must contain a 4 character long ID not only to keep the names small for certain files in The Crew but to serve as a unique identifier for your radio. You can use any letter or number, and they are case sensitive so `EXMP` and `ExMP` are considered different.\
+Each radio must contain a 4 character long ID, not only to keep the names small for certain files in The Crew, but to serve as a unique identifier for your radio. You can use any letter or number, and they are case sensitive so `EXMP` and `ExMP` are considered different.\
  Simply add a \<id> node in between your two radio nodes.
 
 ### Name Node
@@ -80,15 +80,15 @@ First get a 1:1 square DDS image. It is up to you to convert your image to DDS a
 
 Then, simply add the path to the file (Example: `D:\Projects\radio\exmplogo.dds`) to a new \<logo> node under the \<name> node.
 
-### Songs Node
-This simply encapsulates all the songs you'll be adding to your radio. Add a \<songs> node under either the \<name> or \<logo> node.
-
 ### Jingles Node
 > This is completely optional, you are free to skip this step if you want.
 
-By adding a jingles node you can add random radio advertisements/jingles that will play between songs. Simply add a \<file> node inside the \<jingles> node for each audio file you wish to add as one.
+By adding a jingles node you can add random radio advertisements/jingles that will play between songs. Simply add a \<jingles> node, then inside it add as many \<file> nodes as you want jingles, each one containing the path to your audio files.
 
 > If you are on Linux, you will have to add the path based on how your wine prefix sees it, because these file paths are meant for FMOD Designer which is Windows only. If you have a file at `/home/user/music/example.mp3` and you have E: mounted to `/home/user` in your dosdrives, then you would write `E:\music\example.mp3`.
+
+### Songs Node
+This simply encapsulates all the songs you'll be adding to your radio. Add a \<songs> node under node you added last in this section.
 
 <br></br>
 Your XML should now look like:
@@ -98,6 +98,7 @@ Your XML should now look like:
   <radio>
     <id>EXMP</id>
     <name>Example Radio</name>
+    <!-- Remember logo and jingles are completely optional and do not need to be added to your XML -->
     <logo>D:\Projects\radio\exmplogo.dds</logo>
     <jingles>
       <file>D:\Projects\radio\jingles\jingles1.wav</file>
