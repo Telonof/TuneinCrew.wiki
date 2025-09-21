@@ -1,4 +1,4 @@
-# Creating a Radio XML
+# Creating a Radio XML (Windows)
 Because there is no easy-to-use GUI for making these radios, you will have to make a valid XML file for TuneinCrew to read.
 
 By the end of this guide you should have an XML file that is close to this:
@@ -43,8 +43,6 @@ Start by making a blank XML file and adding a \<project> node. It should look li
 ### FMOD Node
 Next, between the two \<project> nodes add a \<fmod> node with a path to where the command line tool for FMOD Designer is located. By default it should be located at `C:\Program Files (x86)\FMOD SoundSystem\FMOD Designer\fmod_designercl.exe`. Make sure to do this without quotation marks.
 
-> If you are on Linux, add another node under the fmod node called \<prefix>. This will be the prefix before the executable that will serve as the program to run first. An example of this would be `/usr/bin/wine` with \<fmod> having something like `/home/user/program/fmod/fmod_designercl.exe`.
-
 ### Radio Node
 Now below \<fmod> or \<prefix> add a \<radio> node. This will house all information regarding the actual radio itself. You are also able to have multiple radio stations inside one project file by simply adding more radio nodes.
 
@@ -52,8 +50,6 @@ Your XML should now look like:
 ```xml
 <project>
     <fmod>C:\Program Files (x86)\FMOD SoundSystem\FMOD Designer\fmod_designercl.exe</fmod>
-    <!-- Optional prefix on Linux -->
-    <prefix>/usr/bin/wine</prefix>
     <radio>
     </radio>
     <!-- Additional radio nodes can be added below-->
@@ -84,8 +80,6 @@ Then, simply add the path to the file (Example: `D:\Projects\radio\exmplogo.dds`
 > This is completely optional, you are free to skip this step if you want.
 
 By adding a jingles node you can add random radio advertisements/jingles that will play between songs. Simply add a \<jingles> node, then inside it add as many \<file> nodes as you want jingles, each one containing the path to your audio files.
-
-> If you are on Linux, you will have to add the path based on how your wine prefix sees it, because these file paths are meant for FMOD Designer which is Windows only. If you have a file at `/home/user/music/example.mp3` and you have E: mounted to `/home/user` in your dosdrives, then you would write `E:\music\example.mp3`.
 
 ### Songs Node
 This simply encapsulates all the songs you'll be adding to your radio. Add a \<songs> node under node you added last in this section.
@@ -130,8 +124,7 @@ The rest of these explanations all go inside each song node.
 This node will be a path to your song, either relative or absolute.\
 This tool has only been tested with `.wav`, `.ogg`, and `.mp3`. It could work with `.flac` and `.wma` as well, but these are untested.
 
-Add the path to your song inside a \<file> node.
-> If you are on Linux, you will have to add the path based on how your wine prefix sees it, because these file paths are meant for FMOD Designer which is Windows only. If you have a file at `/home/user/music/example.mp3` and you have E: mounted to `/home/user` in your dosdrives, then you would write `E:\music\example.mp3`.
+Add the file path to your song inside a \<file> node.
 
 ### Name Node
 > Starting with this node, the rest of these are completely optional and can be safely skipped. Although are highly recommend to fill out unless you don't mind `UNKNOWN` appearing on the name, artist, year, or length of the song.
