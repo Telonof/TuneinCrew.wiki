@@ -76,7 +76,7 @@ Put a \<name> node under the \<id> one.
 
 This will add a logo to appear inside the game along with your songs.
 
-First get a 1:1 square DDS image. It is up to you to convert your image to DDS and crop it down to a 1:1 aspect ratio. (64x64, 128x128, 512x512 etc.)
+First get a 1:1 square DXT5 DDS image. It is up to you to convert your image to DXT5 DDS and crop it down to a 1:1 aspect ratio. (64x64, 128x128, 512x512 etc.)
 
 Then, simply add the path to the file (Example: `D:\Projects\radio\exmplogo.dds`) to a new \<logo> node under the \<name> node.
 
