@@ -27,6 +27,7 @@ By the end of this guide you should have an XML file that is close to this:
         <year>2026</year>
         <length>0:12</length>
         <force>0</force>
+        <volume>-2</volume>
       </song>
     </songs>
   </radio>
@@ -151,7 +152,20 @@ The max you can set this filter is at 300km.
 
 Add a \<force> node along with the km number.
 
+### Volume Node
+This sets the specific volume of the track.
+
+>Not adding this node will automatically set the volume at a 0% difference, meaning nothing will change.
+
+Setting to -1 for example will lower the target dB by 1.
+
+Setting to -60 for example will make it nearly impossible to hear.
+
+Add a \<volume> node along with any number positive or negative.
+
+<br>
 Your XML should now look like:
+
 ```xml
 <project>
   <fmod>C:\Program Files (x86)\FMOD SoundSystem\FMOD Designer\fmod_designercl.exe</fmod>
@@ -171,6 +185,7 @@ Your XML should now look like:
         <year>2026</year>
         <length>0:10</length>
         <force>0</force>
+        <volume>-2</volume>
       </song>
     </songs>
   </radio>
